@@ -18,6 +18,12 @@ through Novamira, so they are not in git.
   weights are buttons instead of a drop-down; the card shows WooCommerce's "choose options" button. Not yet checked
   on a real variable product (Novamira connection down).
 
+## 2026-11-18
+
+**Robo**
+- Temporary accounts removed: `inc/access.php` deleted and the expiry date taken off the `flatpay` account, so every
+  existing account works without an end date. *(database: expiry date)*
+
 ## 2026-11-12
 
 **Matej**
