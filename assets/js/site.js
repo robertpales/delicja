@@ -169,6 +169,61 @@ document.addEventListener('click', (event) => {
 	input.dispatchEvent(new Event('change', { bubbles: true }));
 });
 
+/* === Weights === */
+// Products sold in fixed portions (variable products: "min. 200 g", "min. 500 g", "min. 1 kg") show each choice as a
+// button instead of WooCommerce's drop-down. The drop-down stays in the page (hidden) and still drives WooCommerce's
+// own variation script: a button sets its value and fires "change", as picking it would. Without JavaScript the
+// drop-down shows as usual.
+(() => {
+	document.querySelectorAll('form.variations_form table.variations select').forEach((select) => {
+		const group = document.createElement('div');
+		group.className = 'dl-weights';
+		group.setAttribute('role', 'radiogroup');
+		const label = select.closest('tr')?.querySelector('label');
+		if (label) {
+			group.setAttribute('aria-label', label.textContent.trim());
+		}
+
+		const sync = () => {
+			group.querySelectorAll('button').forEach((button) => {
+				const on = button.dataset.value === select.value;
+				button.setAttribute('aria-checked', on ? 'true' : 'false');
+				button.disabled = !!select.querySelector(`option[value="${CSS.escape(button.dataset.value)}"]`)?.disabled;
+			});
+		};
+
+		[...select.options].filter((option) => option.value).forEach((option) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'dl-weight';
+			button.setAttribute('role', 'radio');
+			button.dataset.value = option.value;
+			button.textContent = option.textContent.trim();
+			button.addEventListener('click', () => {
+				select.value = option.value;
+				select.dispatchEvent(new Event('change', { bubbles: true }));
+				sync();
+			});
+			group.append(button);
+		});
+
+		select.classList.add('dl-weights-select');
+		select.after(group);
+		select.addEventListener('change', sync);
+		select.closest('form')?.addEventListener('click', (event) => {
+			if (event.target.closest('.reset_variations')) {
+				setTimeout(sync);
+			}
+		});
+
+		// One choice: pick it right away.
+		if (group.children.length === 1 && !select.value) {
+			group.firstElementChild.click();
+		}
+		sync();
+	});
+})();
+
 /* === Checkout === */
 // For delivery the price depends only on the postcode (inc/shipping.php), but WooCommerce updates the order summary
 // only once the whole address is filled in. A changed postcode asks for the update at once; WooCommerce listens for it

@@ -10,6 +10,14 @@ through Novamira, so they are not in git.
 
 ---
 
+## 2026-12-02
+
+**Matej**
+- Products sold by weight (agreed with the client): fixed portions as variations ("min. 200 g", "min. 500 g",
+  "min. 1 kg"), the customer always gets at least that weight and pays the price shown. On the product page the
+  weights are buttons instead of a drop-down; the card shows WooCommerce's "choose options" button. Not yet checked
+  on a real variable product (Novamira connection down).
+
 ## 2026-11-12
 
 **Matej**
