@@ -15,8 +15,11 @@ through Novamira, so they are not in git.
 **Matej**
 - Products sold by weight (agreed with the client): fixed portions as variations ("min. 200 g", "min. 500 g",
   "min. 1 kg"), the customer always gets at least that weight and pays the price shown. On the product page the
-  weights are buttons instead of a drop-down; the card shows WooCommerce's "choose options" button. Not yet checked
-  on a real variable product (Novamira connection down).
+  weights are buttons instead of a drop-down, the chosen portion's price in the shop's price style; the card shows
+  "Fra 29,00 kr." and WooCommerce's "choose options" button. Tested on a test product, then deleted it.
+- Auto-merge to main had stopped on a progress.md conflict (Robo's 2026-11-18 entry): merged by hand.
+- Guide for the client on adding portions: PDF and 1-minute video with subtitles, English and Polish (sent to Matej,
+  not in git).
 
 ## 2026-11-18
 
