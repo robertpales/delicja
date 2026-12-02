@@ -404,3 +404,16 @@ add_shortcode( 'dl_shop_empty', function () {
 	return '<div class="dl-empty dl-shop-empty"><p>Nothing here yet. Have a look at everything else we have.</p>'
 		. '<a class="dl-shop-empty-button" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">See the whole shop</a></div>';
 } );
+
+// Products sold in portions (variable products, e.g. "min. 200 g" / "min. 500 g"): "From 29,00 kr." instead of the
+// range "29,00 kr. – 129,00 kr.", on the card and the product page; the chosen portion shows its own price.
+add_filter( 'woocommerce_variable_price_html', function ( $html, $product ) {
+	$min = $product->get_variation_price( 'min', true );
+	$max = $product->get_variation_price( 'max', true );
+	if ( '' === $min || $min === $max ) {
+		return $html;
+	}
+
+	/* translators: %s: lowest price of the product's portions, e.g. "29,00 kr." */
+	return sprintf( _x( 'From %s', 'price', 'delicja' ), wc_price( $min ) ) . $product->get_price_suffix();
+}, 10, 2 );

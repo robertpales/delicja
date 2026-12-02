@@ -1501,12 +1501,16 @@ table.wc-block-cart-items td {
     line-height: var(--e-global-typography-dlprice-line-height);
     letter-spacing: var(--e-global-typography-dlprice-letter-spacing);
     display: flex;
-    flex-direction: row-reverse;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: baseline;
     gap: 0 var(--dl-space-20);
     margin: 0;
+}
+
+.elementor .dl-card .dl-card-price p.price:has(del) {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
 }
 
 .elementor .dl-card .dl-card-price p.price ins {
