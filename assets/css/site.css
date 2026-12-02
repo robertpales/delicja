@@ -2726,6 +2726,15 @@ table.wc-block-cart-items td {
     margin-block-end: var(--dl-space-30);
 }
 
+.woocommerce div.product .dl-product-cart form.variations_form .woocommerce-variation-price .price {
+    color: var(--e-global-color-text);
+    font-family: var(--e-global-typography-dlprice-font-family), sans-serif;
+    font-size: var(--e-global-typography-dlprice-font-size);
+    font-weight: var(--e-global-typography-dlprice-font-weight);
+    line-height: var(--e-global-typography-dlprice-line-height);
+    letter-spacing: var(--e-global-typography-dlprice-letter-spacing);
+}
+
 .dl-product-meta .product_meta {
     display: flex;
     flex-wrap: wrap;
