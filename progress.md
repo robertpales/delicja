@@ -13,8 +13,8 @@ through Novamira, so they are not in git.
 ## 2026-12-02
 
 **Matej**
-- Products sold by weight (agreed with the client): fixed portions as variations ("min. 200 g", "min. 500 g",
-  "min. 1 kg"), the customer always gets at least that weight and pays the price shown. On the product page the
+- Products sold by weight (agreed with the client): fixed portions as variations ("200 g", "500 g", "1 kg"),
+  the customer always gets at least that weight and pays the price shown. On the product page the
   weights are buttons instead of a drop-down, the chosen portion's price in the shop's price style; the card shows
   "Fra 29,00 kr." and WooCommerce's "choose options" button. Tested on a test product, then deleted it.
 - Auto-merge to main had stopped on a progress.md conflict (Robo's 2026-11-18 entry): merged by hand.
